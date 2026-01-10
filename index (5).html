@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>京东任务步骤指南 | 步骤引导</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.7;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 头部样式 - 标题字号调小 */
+        .task-header {
+            text-align: center;
+            margin-bottom: 30px; /* 头部底部间距同步缩小 */
+            padding: 20px 0; /* 头部内边距缩小 */
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+        }
+        .task-header h1 {
+            color: #e64340; /* 京东红 */
+            font-size: 1.5rem; /* 原2rem → 调小为1.6rem */
+            margin-bottom: 8px;
+        }
+        .task-header p {
+            color: #718096;
+            font-size: 1rem; /* 原1.1rem → 调小为1rem */
+            line-height: 1.6;
+        }
+
+        /* 步骤容器样式 - 步骤卡片间距缩小（核心修改） */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px; /* 原30px → 调小为15px，减少步骤底部间距 */
+        }
+
+        /* 单个步骤样式 */
+        .step-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+            padding: 15px; /* 内边距缩小，更紧凑 */
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 步骤序号 - 同步缩小 */
+        .step-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 26px; /* 原30px → 调小为26px */
+            height: 26px;
+            background: #e64340;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem; /* 原1rem → 调小为0.9rem */
+            font-weight: bold;
+        }
+
+        /* 步骤标题 - 字号调小 */
+        .step-card h2 {
+            color: #2d3748;
+            font-size: 1.2rem; /* 原1.2rem → 调小为1.1rem */
+            margin-bottom: 10px; /* 标题底部间距缩小 */
+            margin-right: 35px; /* 避开序号 */
+        }
+
+        /* 子步骤标题 - 字号调小 */
+        .sub-step-title {
+            color: #e64340;
+            font-size: 1.1rem; /* 原1.1rem → 调小为1rem */
+            margin: 10px 0 8px 0; /* 间距缩小 */
+            font-weight: 600;
+        }
+
+        /* 步骤提示文字 - 字号调小 */
+        .step-desc {
+            color: #4a5568;
+            font-size: 15rem; /* 原1.05rem → 调小为0.95rem */
+            margin-bottom: 10px; /* 文字底部间距缩小 */
+            line-height: 1.7; /* 行高同步调整 */
+        }
+
+        /* 步骤图片样式 - 间距缩小 */
+        .step-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #eee;
+            margin-bottom: 0px; /* 原15px → 调小为10px */
+        }
+
+        /* 手机端适配 - 同步缩小字号 */
+        @media (max-width: 768px) {
+            .task-header h1 {
+                font-size: 1.4rem; /* 原1.6rem → 调小为1.2em */
+            }
+            .step-card {
+                padding: 12px;
+            }
+            .step-card h2 {
+                font-size: 1.2rem; /* 原1.1rem → 调小为1rem */
+                margin-right: 30px;
+            }
+            .sub-step-title {
+                font-size: 1rem; /* 原1rem → 调小为0.95rem */
+            }
+            .step-number {
+                width: 24px;
+                height: 24px;
+                font-size: 0.8rem;
+                top: 12px;
+                right: 12px;
+            }
+            .step-desc {
+                font-size: 0.9rem; /* 原1rem → 调小为0.9rem */
+            }
+        }
+
+        /* 底部样式 - 间距同步缩小 */
+        .task-footer {
+            margin-top: 30px; /* 原40px → 调小为30px */
+            text-align: center;
+            color: #718096;
+            padding: 15px 0; /* 原20px → 调小为15px */
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.9rem; /* 原0.95rem → 调小为0.9rem */
+        }
+    </style>
+</head>
+<body>
+    <!-- 任务头部 -->
+    <div class="task-header">
+        <h1>京东任务步骤指南</h1>
+        <p>请按照以下步骤完成任务<br>每一步都配有详细提示和参考图片</p>
+    </div>
+
+    <!-- 步骤容器 -->
+    <div class="steps-container">
+        <!-- 步骤1 -->
+        <div class="step-card">
+            <div class="step-number">1</div>
+            <h2>第①步：下载京东</h2>
+            <div class="step-desc">
+                前往手机应用商店下载【京东】App
+            </div>
+            <img src="https://app-1383446970.cos.ap-chengdu.myqcloud.com/1.png" alt="下载京东" class="step-img">
+        </div>
+
+        <!-- 步骤2 -->
+        <div class="step-card">
+            <div class="step-number">2</div>
+            <h2>第②步：保存二维码</h2>
+            <div class="step-desc">
+                截图保存下方二维码
+            </div>
+            <img src="https://app-1383446970.cos.ap-chengdu.myqcloud.com/2.png" alt="任务二维码" class="step-img">
+        </div>
+
+        <!-- 步骤3 -->
+        <div class="step-card">
+            <div class="step-number">3</div>
+            <h2>第③步：扫码进入活动</h2>
+            <div class="step-desc">
+                然后打开【京东】扫一扫进入活动界面
+            </div>
+            <img src="https://app-1383446970.cos.ap-chengdu.myqcloud.com/3.png" alt="扫码进入活动" class="step-img">
+        </div>
+
+        <!-- 步骤4：获取密码（三种情况，文字+图片） -->
+        <div class="step-card">
+            <div class="step-number">4</div>
+            <h2>第④步：获取解锁密码</h2>
+            <div class="step-desc">
+                扫码进入活动后，有以下三种情况，三种密码均可解锁：
+            </div>
+
+            <!-- 情况1 -->
+            <div class="sub-step-title">情况1：</div>
+            <div class="step-desc">
+                如果出现下方【一分购】界面，请您花费0.01元购买一件商品
+            </div>
+            <img src="https://app-1383446970.cos.ap-chengdu.myqcloud.com/4.png" alt="一分购" class="step-img">
+            <div class="step-desc">
+                购买成功后会出现下面这个界面<br>
+                图中被遮挡住的【两个字】就是解锁答案
+            </div>
+            <img src="https://app-1383446970.cos.ap-chengdu.myqcloud.com/5.png" alt="战队名称" class="step-img">
+
+            <!-- 情况2 -->
+            <div class="sub-step-title">情况2：</div>
+            <div class="step-desc">
+                如果出现下方老用户提示<br>
+                图中被遮挡住的【三个字】就是解锁答案
+            </div>
+            <img src="https://app-1383446970.cos.ap-chengdu.myqcloud.com/6.png" alt="老用户" class="step-img">
+
+            <!-- 情况3 -->
+            <div class="sub-step-title">情况3：</div>
+            <div class="step-desc">
+                如果出现下方提示<br>
+                图中被遮挡住的【三个字】就是解锁答案
+            </div>
+            <img src="https://app-1383446970.cos.ap-chengdu.myqcloud.com/7.png" alt="联系客服领密码" class="step-img">
+        </div>
+
+        <!-- 步骤5 -->
+        <div class="step-card">
+            <div class="step-number">5</div>
+            <h2>温馨提示</h2>
+            <div class="step-desc">
+                完成上方步骤后，输入对应的密码即可解锁<br>
+                如果遇到问题，请关注公众号留言等待客服处理
+            </div>
+            <img src="https://app-1383446970.cos.ap-chengdu.myqcloud.com/kefu.png" alt="客服公众号" class="step-img">
+        </div>
+    </div>
+
+    <!-- 底部信息 -->
+    <div class="task-footer">
+        <p>如有操作问题，请联系客服</p>
+    </div>
+</body>
+</html>
